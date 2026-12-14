@@ -29,6 +29,11 @@ pyinstaller --onefile --noconsole --name StopWatch stopwatch.py
 4) スタートアップにショートカットを置く（PowerShell スクリプト）
 - `create_shortcut.ps1` を使うと、指定した exe のショートカットを現在のユーザーの Startup フォルダに作成します。
 
+- スクリプトは exe を `%LOCALAPPDATA%\StopWatch` にコピーし、`Unblock-File` でブロック属性を解除してから、そこを指すショートカットを作成します。
+- `\\wsl.localhost\...` などネットワークパス上の exe を直接起動すると、起動のたびに「発行元を確認できません」というセキュリティ警告が出るため、必ずローカルに配置してください。
+- 実行例: `powershell -ExecutionPolicy Bypass -File .\create_shortcut.ps1`
+- exe を作り直した場合は、このスクリプトを再実行して更新してください。
+
 5) タスクスケジューラを使う方法（代替）
 - 管理者権限不要でログオン時に起動するタスクを作成する例:
 ```powershell
